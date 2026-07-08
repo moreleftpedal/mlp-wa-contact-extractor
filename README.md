@@ -2,7 +2,9 @@
 
 A **More Left Pedal** Chrome extension that extracts contacts and group members from **WhatsApp Web** and exports them to **Excel (.xlsx), CSV, vCard (.vcf), or JSON**. All processing happens locally in your browser — no data is ever sent anywhere.
 
-📄 **Install page:** once deployed, share the GitHub Pages URL (see [Hosting](#hosting-on-github-pages)) — it has a one-click download and step-by-step instructions for non-technical users.
+📄 **Install page (live):** **https://moreleftpedal.github.io/mlp-wa-contact-extractor/** — share this link. It has a one-click download and step-by-step instructions for non-technical users.
+
+⬇️ **Direct download:** [latest release ZIP](https://github.com/moreleftpedal/mlp-wa-contact-extractor/releases/latest/download/mlp-wa-contact-extractor.zip)
 
 ## Features
 
@@ -43,26 +45,27 @@ WhatsApp Web caches your contacts, chats, and group metadata in a local IndexedD
 - Newer WhatsApp accounts use privacy-preserving `@lid` identifiers for some group members; a phone number is only shown when WhatsApp has cached the mapping locally. Members without a resolvable number are skipped.
 - Export names come from your address book / WhatsApp; contacts with no saved name fall back to their public "push name" or show as Unknown.
 
-## Hosting on GitHub Pages
+## Hosting
 
-The `docs/` folder is a self-contained landing/install page. To publish it for free:
+Already live:
 
-1. Create a repo under the **More Left Pedal** account (e.g. `mlp-wa-contact-extractor`) and push this folder to it:
+- **Repo:** https://github.com/moreleftpedal/mlp-wa-contact-extractor
+- **Install page:** https://moreleftpedal.github.io/mlp-wa-contact-extractor/ (GitHub Pages, served from `/docs`)
+- **Releases:** https://github.com/moreleftpedal/mlp-wa-contact-extractor/releases
+
+The install page detects its own repo from the URL, so its **Download** button always points at the latest release's `mlp-wa-contact-extractor.zip`.
+
+### Publishing an update
+
+1. Make your changes and bump `"version"` in `manifest.json`.
+2. Bump the displayed version label in `docs/index.html` (the `Latest version:` line) if you want it to match.
+3. Commit and push to `main` — GitHub Pages redeploys automatically.
+4. Build a clean extension ZIP (extension files only, no `docs/`) and cut a release so the download button serves it:
    ```bash
-   git init
-   git add .
-   git commit -m "MLP WA Contact Extractor"
-   git branch -M main
-   git remote add origin https://github.com/<your-account>/<repo>.git
-   git push -u origin main
+   gh release create v1.1.0 mlp-wa-contact-extractor.zip \
+     --title "MLP WA Contact Extractor v1.1.0" --notes "What changed…"
    ```
-2. In the repo, go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, pick branch **`main`** and folder **`/docs`**, then **Save**.
-4. After a minute your page is live at `https://<your-account>.github.io/<repo>/`.
-
-The install page figures out its own repo from that URL, so the **Download extension** button automatically points at your repo's ZIP — no editing needed. Just push updates to `main` and both the page and the download stay current.
-
-> Tip: for a cleaner download you can instead publish a GitHub **Release** with a zipped copy of the extension and link to it — but the automatic repo-ZIP download works out of the box.
+   Keep the asset named `mlp-wa-contact-extractor.zip` so the `releases/latest/download/…` link stays stable.
 
 ## Files
 
