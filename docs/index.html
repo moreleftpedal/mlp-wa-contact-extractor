@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MLP WA Contact Extractor</title>
+<meta name="description" content="Extract WhatsApp Web contacts and group members to Excel, CSV, vCard, or JSON — all in your browser. A More Left Pedal tool." />
+<style>
+  :root {
+    --green: #00a884;
+    --green-dark: #008f72;
+    --bg: #ffffff;
+    --bg-2: #f4f6f8;
+    --card: #ffffff;
+    --text: #0e1a20;
+    --text-2: #5a6b74;
+    --border: #e3e8ea;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b141a;
+      --bg-2: #111c24;
+      --card: #16232c;
+      --text: #e9edef;
+      --text-2: #8fa2ac;
+      --border: #23343d;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 8px 30px rgba(0,0,0,0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--green); }
+
+  header.hero {
+    background: linear-gradient(160deg, var(--green) 0%, var(--green-dark) 100%);
+    color: #fff;
+    padding: 56px 0 64px;
+  }
+  .brand { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.9; font-weight: 600; }
+  .hero h1 { font-size: clamp(28px, 6vw, 42px); margin: 12px 0 10px; line-height: 1.15; }
+  .hero p.tag { font-size: clamp(16px, 2.5vw, 19px); opacity: 0.95; margin: 0 0 28px; max-width: 620px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: var(--green-dark);
+    padding: 13px 22px; border-radius: 10px;
+    font-weight: 700; text-decoration: none; font-size: 15px;
+    box-shadow: var(--shadow); border: none; cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.ghost { background: rgba(255,255,255,0.14); color: #fff; box-shadow: none; border: 1px solid rgba(255,255,255,0.35); }
+  .btn svg { width: 18px; height: 18px; }
+
+  main { padding: 48px 0 60px; }
+  section { margin-bottom: 44px; }
+  h2 { font-size: 22px; margin: 0 0 18px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .feature {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 18px 20px; box-shadow: var(--shadow);
+  }
+  .feature h3 { margin: 0 0 6px; font-size: 15px; }
+  .feature p { margin: 0; color: var(--text-2); font-size: 14px; }
+  .feature .ic { font-size: 22px; margin-bottom: 8px; display: block; }
+
+  ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  ol.steps li {
+    position: relative; padding: 0 0 20px 52px; margin: 0;
+    border-left: 2px solid var(--border); margin-left: 16px;
+  }
+  ol.steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  ol.steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: -17px; top: -2px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--green); color: #fff; font-weight: 700;
+    display: grid; place-items: center; font-size: 14px;
+  }
+  ol.steps li h3 { margin: 4px 0 4px; font-size: 16px; }
+  ol.steps li p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+  code, kbd {
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 5px; padding: 1px 6px; font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .note {
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-left: 4px solid var(--green); border-radius: 8px;
+    padding: 14px 16px; color: var(--text-2); font-size: 14.5px;
+  }
+  .note strong { color: var(--text); }
+
+  details {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 4px 16px; margin-bottom: 10px;
+  }
+  details summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { color: var(--text-2); font-size: 14.5px; margin-top: 0; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0 40px;
+    color: var(--text-2); font-size: 13.5px; text-align: center;
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">More Left Pedal</div>
+      <h1>MLP WA Contact Extractor</h1>
+      <p class="tag">Pull contacts and group members out of WhatsApp Web and export them to Excel, CSV, vCard, or JSON. Everything runs in your browser — nothing is uploaded anywhere.</p>
+      <div class="cta-row">
+        <a class="btn" id="downloadBtn" href="#install">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 17.4 6.3 11.7l1.4-1.4L11 13.6V3h2zM5 19h14v2H5z"/></svg>
+          Download extension
+        </a>
+        <a class="btn ghost" href="#install">Install instructions</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>What it does</h2>
+      <div class="features">
+        <div class="feature"><span class="ic">👥</span><h3>Contacts &amp; group members</h3><p>Export all contacts, saved contacts, people you chat with, or the members of any groups.</p></div>
+        <div class="feature"><span class="ic">✅</span><h3>Multi-group selection</h3><p>Search your groups, tick as many as you want, and their members are pooled and de-duplicated into one export.</p></div>
+        <div class="feature"><span class="ic">🏷️</span><h3>Group names included</h3><p>Every row records which group(s) a contact came from — as a column, JSON field, or vCard category.</p></div>
+        <div class="feature"><span class="ic">📁</span><h3>Four formats</h3><p>Excel (.xlsx), CSV, vCard (.vcf), and JSON — one click each.</p></div>
+        <div class="feature"><span class="ic">🌍</span><h3>Country filtering</h3><p>Every number is tagged with its country, so you can filter and export by region.</p></div>
+        <div class="feature"><span class="ic">🔒</span><h3>Fully private</h3><p>Reads WhatsApp's own local cache in your browser. No servers, no tracking, nothing leaves your machine.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install it (2 minutes)</h2>
+      <ol class="steps">
+        <li>
+          <h3>Download &amp; unzip</h3>
+          <p>Use the <a href="#" id="downloadBtn2">Download extension</a> button to grab the ZIP, then unzip it. You'll get a folder containing <code>manifest.json</code>.</p>
+        </li>
+        <li>
+          <h3>Open Chrome's extensions page</h3>
+          <p>Go to <code>chrome://extensions</code> (paste it into the address bar).</p>
+        </li>
+        <li>
+          <h3>Turn on Developer mode</h3>
+          <p>Flip the <strong>Developer mode</strong> toggle in the top-right corner.</p>
+        </li>
+        <li>
+          <h3>Load unpacked</h3>
+          <p>Click <strong>Load unpacked</strong> and select the unzipped folder. The MLP icon appears in your toolbar — pin it for easy access.</p>
+        </li>
+        <li>
+          <h3>Open WhatsApp Web and export</h3>
+          <p>Go to <a href="https://web.whatsapp.com/" target="_blank" rel="noopener">web.whatsapp.com</a>, log in, and let your chats sync. Click the extension icon, choose a source, and export.</p>
+        </li>
+      </ol>
+      <p class="note" style="margin-top:22px;"><strong>Why developer mode?</strong> This tool is distributed directly (not through the Chrome Web Store), so Chrome asks you to load it manually. That's normal and safe for tools you trust — the full source is right here in the repo for you to inspect.</p>
+    </section>
+
+    <section>
+      <h2>FAQ</h2>
+      <details>
+        <summary>Is my WhatsApp data sent anywhere?</summary>
+        <p>No. The extension reads the contact and group data WhatsApp Web already stores locally in your browser and builds the export files on your machine. There is no server and no analytics.</p>
+      </details>
+      <details>
+        <summary>Some contacts show as "Unknown" or a group has no members — why?</summary>
+        <p>You only see what WhatsApp Web has synced into its local cache. Scroll through your chat and group lists once so WhatsApp loads them, then re-open the extension. Some newer accounts also hide members' numbers behind privacy identifiers; those members are skipped when no number is available.</p>
+      </details>
+      <details>
+        <summary>Will this be on the Chrome Web Store?</summary>
+        <p>Possibly later. For now it's distributed here to keep it free and avoid the review process. Loading it unpacked gives you the exact same functionality.</p>
+      </details>
+      <details>
+        <summary>Does it work in Edge / Brave?</summary>
+        <p>Yes. Any Chromium-based browser supports "Load unpacked" from its extensions page.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      A <strong>More Left Pedal</strong> tool · <a id="repoLink" href="#">View source on GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    // Auto-detect the GitHub repo this page is served from, so the
+    // download links work regardless of the org/repo name.
+    (function () {
+      var host = location.hostname;        // e.g. moreleftpedal.github.io
+      var seg = location.pathname.split('/').filter(Boolean);
+      var owner = host.endsWith('.github.io') ? host.split('.')[0] : null;
+      var repo = seg.length ? seg[0] : null;
+
+      var repoUrl, zipUrl;
+      if (owner && repo) {
+        repoUrl = 'https://github.com/' + owner + '/' + repo;
+        zipUrl = repoUrl + '/archive/refs/heads/main.zip';
+      } else if (owner) {
+        // user/organization root site (owner.github.io)
+        repoUrl = 'https://github.com/' + owner + '/' + owner + '.github.io';
+        zipUrl = repoUrl + '/archive/refs/heads/main.zip';
+      }
+
+      if (zipUrl) {
+        document.getElementById('downloadBtn').setAttribute('href', zipUrl);
+        document.getElementById('downloadBtn2').setAttribute('href', zipUrl);
+        document.getElementById('repoLink').setAttribute('href', repoUrl);
+      }
+    })();
+  </script>
+</body>
+</html>

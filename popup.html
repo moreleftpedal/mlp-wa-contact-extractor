@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>MLP WA Contact Extractor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a13 13 0 0 1-1.5-.5c-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2z"/>
+      </svg>
+    </div>
+    <div class="title">
+      <h1>MLP WA Contact Extractor</h1>
+      <span id="status" class="status">Connecting…</span>
+    </div>
+    <button id="refreshBtn" class="icon-btn" title="Re-extract from WhatsApp Web">&#x21bb;</button>
+  </header>
+
+  <div id="connectView" class="connect-view hidden">
+    <p id="connectMsg">WhatsApp Web isn't open.</p>
+    <button id="openWaBtn" class="primary">Open WhatsApp Web</button>
+  </div>
+
+  <main id="mainView" class="hidden">
+    <div class="controls">
+      <select id="sourceSelect" title="Data source"></select>
+
+      <div id="groupPicker" class="group-picker hidden">
+        <input id="groupSearch" type="search" placeholder="Search groups…" />
+        <div class="group-picker-head">
+          <label class="check"><input type="checkbox" id="groupSelectAll" /> <span id="groupSelectAllLabel">Select all</span></label>
+          <span id="groupSelCount" class="group-sel-count">0 selected</span>
+        </div>
+        <div id="groupList" class="group-list"></div>
+      </div>
+
+      <div class="filter-row">
+        <input id="searchInput" type="search" placeholder="Search name or number…" />
+        <select id="countrySelect" title="Filter by country"></select>
+      </div>
+      <label class="check"><input type="checkbox" id="savedOnly" /> Saved contacts only</label>
+    </div>
+
+    <div class="list-head">
+      <label class="check"><input type="checkbox" id="selectAll" checked /> <span id="countLabel">0 contacts</span></label>
+    </div>
+    <div id="list" class="list"></div>
+
+    <footer>
+      <span class="export-label">Export <b id="exportCount">0</b>:</span>
+      <div class="export-btns">
+        <button id="exportXlsx" class="primary">Excel</button>
+        <button id="exportCsv">CSV</button>
+        <button id="exportVcf">vCard</button>
+        <button id="exportJson">JSON</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="countries.js"></script>
+  <script src="xlsx-writer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
