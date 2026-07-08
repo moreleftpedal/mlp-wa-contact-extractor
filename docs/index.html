@@ -126,6 +126,7 @@
         </a>
         <a class="btn ghost" href="#install">Install instructions</a>
       </div>
+      <p style="margin:16px 0 0; font-size:13px; opacity:0.85;">Latest version: <strong>v1.0.0</strong> · <a id="releasesLink" href="#" style="color:#fff; text-decoration:underline;">all releases</a></p>
     </div>
   </header>
 
@@ -208,17 +209,20 @@
       var repoUrl, zipUrl;
       if (owner && repo) {
         repoUrl = 'https://github.com/' + owner + '/' + repo;
-        zipUrl = repoUrl + '/archive/refs/heads/main.zip';
       } else if (owner) {
         // user/organization root site (owner.github.io)
         repoUrl = 'https://github.com/' + owner + '/' + owner + '.github.io';
-        zipUrl = repoUrl + '/archive/refs/heads/main.zip';
+      }
+      if (repoUrl) {
+        // Always serve the newest tagged release's clean extension ZIP.
+        zipUrl = repoUrl + '/releases/latest/download/mlp-wa-contact-extractor.zip';
       }
 
       if (zipUrl) {
         document.getElementById('downloadBtn').setAttribute('href', zipUrl);
         document.getElementById('downloadBtn2').setAttribute('href', zipUrl);
         document.getElementById('repoLink').setAttribute('href', repoUrl);
+        document.getElementById('releasesLink').setAttribute('href', repoUrl + '/releases');
       }
     })();
   </script>
